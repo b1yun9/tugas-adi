@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "nama_alat": "Switch Cisco Catalyst 2960",
+    "kategori": "Networking",
+    "merk": "Cisco",
+    "kondisi": "Baik",
+    "nomor_rak": "R1-S1",
+    "tahun_pengadaan": 2021
+  },
+  {
+    "id": 2,
+    "nama_alat": "Router MikroTik RB951",
+    "kategori": "Networking",
+    "merk": "MikroTik",
+    "kondisi": "Baik",
+    "nomor_rak": "R1-S2",
+    "tahun_pengadaan": 2020
+  },
+  {
+    "id": 3,
+    "nama_alat": "Laptop Lenovo IdeaPad 3",
+    "kategori": "Komputer",
+    "merk": "Lenovo",
+    "kondisi": "Baik",
+    "nomor_rak": "M1",
+    "tahun_pengadaan": 2022
+  },
+  {
+    "id": 4,
+    "nama_alat": "Crimping Tool RJ45",
+    "kategori": "Tools",
+    "merk": "No Brand",
+    "kondisi": "Baik",
+    "nomor_rak": "R2-S1",
+    "tahun_pengadaan": 2019
+  },
+  {
+    "id": 5,
+    "nama_alat": "Patch Panel 24 Port",
+    "kategori": "Networking",
+    "merk": "Panduit",
+    "kondisi": "Rusak Ringan",
+    "nomor_rak": "R1-S3",
+    "tahun_pengadaan": 2018
+  },
+  {
+    "id": 6,
+    "nama_alat": "UPS APC 650VA",
+    "kategori": "Power",
+    "merk": "APC",
+    "kondisi": "Baik",
+    "nomor_rak": "R2-S2",
+    "tahun_pengadaan": 2021
+  },
+  {
+    "id": 7,
+    "nama_alat": "Kabel UTP CAT6 (Rol 305m)",
+    "kategori": "Kabel",
+    "merk": "Belden",
+    "kondisi": "Baik",
+    "nomor_rak": "R3-S1",
+    "tahun_pengadaan": 2023
+  },
+  {
+    "id": 8,
+    "nama_alat": "Access Point TP-Link EAP245",
+    "kategori": "Networking",
+    "merk": "TP-Link",
+    "kondisi": "Rusak Berat",
+    "nomor_rak": "R1-S4",
+    "tahun_pengadaan": 2019
+  },
+  {
+    "id": 9,
+    "nama_alat": "Server Rack 12U",
+    "kategori": "Rack",
+    "merk": "Dafon",
+    "kondisi": "Baik",
+    "nomor_rak": "R1",
+    "tahun_pengadaan": 2020
+  },
+  {
+    "id": 10,
+    "nama_alat": "Tester Kabel LAN",
+    "kategori": "Tools",
+    "merk": "Generic",
+    "kondisi": "Baik",
+    "nomor_rak": "R2-S1",
+    "tahun_pengadaan": 2022
+  },
+  {
+    "id": 11,
+    "nama_alat": "Monitor 21\" LG",
+    "kategori": "Komputer",
+    "merk": "LG",
+    "kondisi": "Baik",
+    "nomor_rak": "M2",
+    "tahun_pengadaan": 2021
+  },
+  {
+    "id": 12,
+    "nama_alat": "Keyboard + Mouse Logitech",
+    "kategori": "Peripheral",
+    "merk": "Logitech",
+    "kondisi": "Rusak Ringan",
+    "nomor_rak": "M2",
+    "tahun_pengadaan": 2020
+  },
+  {
+    "id": 13,
+    "nama_alat": "Optical Time Domain Reflectometer (OTDR)",
+    "kategori": "Tools",
+    "merk": "Anritsu",
+    "kondisi": "Baik",
+    "nomor_rak": "R2-S3",
+    "tahun_pengadaan": 2023
+  },
+  {
+    "id": 14,
+    "nama_alat": "Fusion Splicer Fiber Optik",
+    "kategori": "Tools",
+    "merk": "Ilsintech",
+    "kondisi": "Baik",
+    "nomor_rak": "R2-S3",
+    "tahun_pengadaan": 2022
+  }
+]

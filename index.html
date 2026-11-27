@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris Lab Jaringan TKJ — SMK Negeri 2 Pekalongan</title>
+  <meta name="description" content="Sistem Informasi Inventaris Lab Jaringan TKJ - Setiadi Pamungkas, XII TKJ 2 (30)" />
+
+  <!-- Anti-flash inline theme init -->
+  <script>
+    (function() {
+      const t = localStorage.getItem('labtkj_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon / Tab Logo -->
+  <link rel="icon" type="image/jpeg" href="images/logo-adi.jpeg?v=3.0" />
+  <link rel="shortcut icon" type="image/jpeg" href="images/logo-adi.jpeg?v=3.0" />
+  <link rel="apple-touch-icon" href="images/logo-adi.jpeg?v=3.0" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=7.5.1" />
+</head>
+<body>
+
+  <!-- ==================== ENTRANCE PRELOADER ==================== -->
+  <div class="app-preloader" id="appPreloader">
+    <div class="preloader-content">
+      <div class="preloader-logo-ring">
+        <img src="images/logo-adi.jpeg?v=3.0" alt="Logo ADI TKJ" class="preloader-logo" />
+      </div>
+      <div class="preloader-text">
+        <h3>Inventaris Lab Jaringan TKJ</h3>
+        <p>SMK Negeri 2 Pekalongan</p>
+      </div>
+      <div class="preloader-bar">
+        <div class="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Import -->
+  <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleFileImport(event)" />
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="top-navbar">
+    <div class="nav-container">
+      
+      <!-- Brand & Project Info -->
+      <div class="brand-group">
+        <div class="brand-icon">
+          <img src="images/logo-adi.jpeg?v=3.0" alt="Logo ADI TKJ" class="brand-img" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-wrap">
+            <h1>Inventaris Lab Jaringan TKJ</h1>
+            <span class="badge-sys">
+              <span class="pulse-dot"></span>
+              SYS ONLINE · <span id="liveClock" class="clock-mono">--:--:-- WIB</span>
+            </span>
+          </div>
+          <p class="brand-sub">Setiadi Pamungkas · XII TKJ 2 (30) · SMK Negeri 2 Pekalongan</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-theme" id="themeToggle" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span id="themeText">Dark</span>
+        </button>
+        <button class="btn btn-secondary" onclick="triggerImport()" title="Impor file data JSON">
+          <i class="fa-solid fa-file-import"></i> Impor
+        </button>
+        <button class="btn btn-secondary" onclick="exportCSV()" title="Ekspor data ke format CSV">
+          <i class="fa-solid fa-file-export"></i> Ekspor CSV
+        </button>
+        <button class="btn btn-secondary btn-reset" onclick="confirmResetData()" title="Kembalikan ke 14 data bawaan">
+          <i class="fa-solid fa-rotate-left"></i> Reset Data
+        </button>
+        <button class="btn btn-primary" onclick="focusAddForm()" title="Fokus ke Form Tambah Perangkat">
+          <i class="fa-solid fa-plus"></i> Tambah Alat
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <main class="main-wrapper">
+
+    <!-- ROW 1: 4 STATS CARDS -->
+    <section class="stats-grid">
+      
+      <div class="stat-card">
+        <div class="stat-icon-box stat-primary">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statTotal">14</span>
+          <span class="stat-label">Total Perangkat</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-box stat-baik">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value text-baik" id="statBaik">11</span>
+          <span class="stat-label">Kondisi Baik</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-box stat-ringan">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value text-ringan" id="statRingan">2</span>
+          <span class="stat-label">Rusak Ringan</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-box stat-berat">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value text-berat" id="statBerat">1</span>
+          <span class="stat-label">Rusak Berat</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ROW 2: 3 VISUAL DONUT CARDS -->
+    <section class="visual-grid">
+      
+      <!-- Visual Card 1: Kondisi Alat -->
+      <div class="visual-card">
+        <div class="visual-header">
+          <i class="fa-solid fa-heart-pulse text-baik"></i>
+          <span>Kondisi Alat</span>
+        </div>
+        <div class="visual-body">
+          <div class="donut-wrap">
+            <svg class="donut-svg" id="donutKondisi" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="35" class="donut-track" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-main" id="donutKondisiPct">79%</span>
+              <span class="donut-center-sub">BAIK</span>
+            </div>
+          </div>
+          <div class="visual-legend" id="lgKondisi">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Card 2: Kategori -->
+      <div class="visual-card">
+        <div class="visual-header">
+          <i class="fa-solid fa-tags text-primary"></i>
+          <span>Kategori Perangkat</span>
+        </div>
+        <div class="visual-body">
+          <div class="donut-wrap">
+            <svg class="donut-svg" id="donutKategori" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="35" class="donut-track" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-main" id="donutKategoriPct">7</span>
+              <span class="donut-center-sub">KATEGORI</span>
+            </div>
+          </div>
+          <div class="visual-legend" id="lgKategori">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Card 3: Tahun Pengadaan -->
+      <div class="visual-card">
+        <div class="visual-header">
+          <i class="fa-solid fa-calendar-days text-info"></i>
+          <span>Tahun Pengadaan</span>
+        </div>
+        <div class="visual-body">
+          <div class="donut-wrap">
+            <svg class="donut-svg" id="donutTahun" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="35" class="donut-track" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-main" id="donutTahunPct">2023</span>
+              <span class="donut-center-sub">TERBARU</span>
+            </div>
+          </div>
+          <div class="visual-legend" id="lgTahun">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ROW 3: SPLIT VIEW (FORM KIRI, TABEL KANAN) -->
+    <section class="split-view">
+      
+      <!-- LEFT: FORM ACCORDION PANEL -->
+      <div class="form-panel" id="formPanel">
+        <div class="panel-header" onclick="toggleForm()">
+          <div class="panel-title">
+            <i class="fa-solid fa-circle-plus" id="formHeaderIcon"></i>
+            <h2 id="formHeaderTitle">Tambah Perangkat</h2>
+          </div>
+          <button type="button" class="panel-toggle-btn" aria-label="Toggle Form">
+            <i class="fa-solid fa-chevron-up" id="accordionToggle"></i>
+          </button>
+        </div>
+
+        <form id="deviceForm" onsubmit="handleFormSubmit(event)">
+          <input type="hidden" id="editId" value="" />
+
+          <div class="form-body" id="formBody">
+            
+            <div class="form-group">
+              <label for="fNamaAlat">Nama Alat <span class="req">*</span></label>
+              <input type="text" id="fNamaAlat" class="form-control" placeholder="Contoh: Switch Cisco Catalyst 2960" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fKategori">Kategori <span class="req">*</span></label>
+                <select id="fKategori" class="form-control" required>
+                  <option value="">Pilih Kategori</option>
+                  <option>Networking</option>
+                  <option>Komputer</option>
+                  <option>Tools</option>
+                  <option>Power</option>
+                  <option>Kabel</option>
+                  <option>Rack</option>
+                  <option>Peripheral</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fKondisi">Kondisi <span class="req">*</span></label>
+                <select id="fKondisi" class="form-control" required>
+                  <option value="">Pilih Kondisi</option>
+                  <option value="Baik">Baik</option>
+                  <option value="Rusak Ringan">Rusak Ringan</option>
+                  <option value="Rusak Berat">Rusak Berat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fMerk">Merk / Brand</label>
+                <input type="text" id="fMerk" class="form-control" placeholder="MikroTik, Cisco, dll" />
+              </div>
+
+              <div class="form-group">
+                <label for="fRak">Nomor Rak / Meja</label>
+                <input type="text" id="fRak" class="form-control" placeholder="Contoh: R1-S1, M2" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fTahun">Tahun Pengadaan</label>
+              <input type="number" id="fTahun" class="form-control" placeholder="Contoh: 2022" min="2000" max="2099" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-save" id="btnSubmitForm">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Perangkat
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: DATA TABLE PANEL -->
+      <div class="table-panel">
+        
+        <!-- Table Toolbar -->
+        <div class="table-toolbar">
+          <div class="table-toolbar-title">
+            <i class="fa-solid fa-table-list"></i>
+            <h3>Daftar Perangkat Lab TKJ</h3>
+          </div>
+
+          <div class="table-toolbar-controls">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="searchInput" placeholder="Cari nama, merk, rak..." oninput="handleSearch()" />
+            </div>
+
+            <select class="select-filter" id="filterKondisi" onchange="applyFilters()">
+              <option value="">Semua Kondisi</option>
+              <option value="Baik">Baik</option>
+              <option value="Rusak Ringan">Rusak Ringan</option>
+              <option value="Rusak Berat">Rusak Berat</option>
+            </select>
+
+            <select class="select-filter" id="filterKategori" onchange="applyFilters()">
+              <option value="">Semua Kategori</option>
+              <option>Networking</option>
+              <option>Komputer</option>
+              <option>Tools</option>
+              <option>Power</option>
+              <option>Kabel</option>
+              <option>Rack</option>
+              <option>Peripheral</option>
+              <option>Lainnya</option>
+            </select>
+
+            <span class="count-badge" id="tableCount">14 Item</span>
+          </div>
+        </div>
+
+        <!-- Responsive Table Container -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 44px;">#</th>
+                <th class="sortable" onclick="sortTable('nama_alat')">
+                  NAMA ALAT <i class="fa-solid fa-sort sort-icon"></i>
+                </th>
+                <th class="sortable" onclick="sortTable('kategori')">
+                  KATEGORI <i class="fa-solid fa-sort sort-icon"></i>
+                </th>
+                <th>MERK</th>
+                <th>RAK / MEJA</th>
+                <th class="sortable" onclick="sortTable('tahun_pengadaan')">
+                  TAHUN <i class="fa-solid fa-sort sort-icon"></i>
+                </th>
+                <th class="sortable" onclick="sortTable('kondisi')">
+                  KONDISI <i class="fa-solid fa-sort sort-icon"></i>
+                </th>
+                <th style="width: 100px; text-align: center;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <i class="fa-solid fa-inbox"></i>
+          <p>Tidak ada perangkat yang sesuai dengan filter atau pencarian.</p>
+        </div>
+
+        <!-- Table Footer / Pagination -->
+        <div class="table-footer">
+          <span class="footer-info" id="footerInfo">Menampilkan 1–10 dari 14 perangkat</span>
+          <div class="pagination-bar" id="pagination">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>Sistem Informasi Inventaris Lab Jaringan TKJ · <strong>SMK Negeri 2 Pekalongan</strong></p>
+      <p class="footer-sub">Setiadi Pamungkas · Absen 30 · Kelas XII TKJ 2</p>
+    </div>
+  </footer>
+
+  <!-- ==================== DELETE MODAL ==================== -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-triangle-exclamation text-berat" style="margin-right: 8px;"></i> Hapus Perangkat</h3>
+        <button class="modal-close-btn" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteModalText" style="line-height: 1.6;">
+          Apakah Anda yakin ingin menghapus perangkat ini? Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+        <button type="button" class="btn btn-danger" onclick="executeDelete()">
+          <i class="fa-solid fa-trash"></i> Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js?v=7.5.1"></script>
+</body>
+</html>
